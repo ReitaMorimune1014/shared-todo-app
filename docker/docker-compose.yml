@@ -1,10 +1,9 @@
-version: "3.8"
 
 services:
   app:
     build:
       context: ../
-      dockerfile: docker/Dockerfile
+      dockerfile: Dockerfile
     container_name: fuelphp-app
     ports:
       - "80:80"
@@ -20,8 +19,9 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: shared_todo_app
-    ports:
-      - "3307:3306"
+    volumes:
+      - ../sql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    # ホストへMySQLを公開しない（appはDockerのネットワーク内の db:3306 に接続する）
     networks:
       - fuelphp-network
 

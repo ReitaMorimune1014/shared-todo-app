@@ -4,7 +4,9 @@ FROM php:7.3-apache
 COPY ./docker/php.ini /usr/local/etc/php/
 
 # 必要なパッケージと拡張機能をインストール
-RUN apt-get update && \
+# Debian 11 のサポート終了で security のパッケージが取得できないため、その行を外す
+RUN sed -i '/security.debian.org/d' /etc/apt/sources.list && \
+    apt-get update && \
     apt-get install -y \
     git \
     unzip \
