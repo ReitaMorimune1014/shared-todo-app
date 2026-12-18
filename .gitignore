@@ -1,0 +1,12 @@
+# 暗号化キー(FuelPHPが初回アクセス時に自動生成する)
+fuel/app/config/crypt.php
+# ログ・キャッシュ・一時ファイル
+fuel/app/logs/*
+!fuel/app/logs/.gitkeep
+fuel/app/cache/*
+!fuel/app/cache/.gitkeep
+fuel/app/tmp/*
+!fuel/app/tmp/.gitkeep
+# その他
+.DS_Store
+.env
