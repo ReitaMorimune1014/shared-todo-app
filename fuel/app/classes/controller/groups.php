@@ -94,7 +94,7 @@ class Controller_Groups extends Controller_Base
         $token = Model_Group::create_invite($group_id);
 
         $invite_url =
-            "http://localhost/groups/join/" . $token;
+            Uri::create('groups/join/' . $token);
 
         Session::set_flash(
             'invite_url',
