@@ -1,0 +1,6 @@
+.git
+fuel/app/logs/*
+fuel/app/cache/*
+fuel/app/tmp/*
+fuel/app/config/crypt.php
+composer.phar

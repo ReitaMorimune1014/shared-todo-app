@@ -1,0 +1,12 @@
+[mysqld]
+# コンテナの外には公開しない（アプリは同じコンテナ内から接続する）
+bind-address = 127.0.0.1
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+# 無料プラン（512MB）に収めるため、メモリを抑える
+innodb_buffer_pool_size = 32M
+performance_schema = OFF
+max_connections = 20
+
+[client]
+default-character-set = utf8mb4
