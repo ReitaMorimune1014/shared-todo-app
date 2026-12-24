@@ -1,8 +1,22 @@
 const openButton = document.getElementById('open-modal');
 const createModal = document.getElementById('todo-modal');
-const csrfToken = document
-    .querySelector('meta[name="csrf-token"]')
-    .getAttribute('content');
+/**
+ * CSRFトークンを、送信のたびに取り出す。
+ * FuelPHP はトークンを1回チェックするごとに作り直し、新しい値を
+ * fuel_csrf_token の Cookie に入れる。ページを開いたときの値（meta タグ）を
+ * 使い回すと、2回目以降の Ajax がトークン不一致になるため、Cookie から読む。
+ */
+function getCsrfToken() {
+    const match = document.cookie.match(/(?:^|;\s*)fuel_csrf_token=([^;]*)/);
+
+    if (match) {
+        return decodeURIComponent(match[1]);
+    }
+
+    return document
+        .querySelector('meta[name="csrf-token"]')
+        .getAttribute('content');
+}
 
 if (openButton) {
 
@@ -212,7 +226,7 @@ function TodoViewModel() {
 
                 },
                 body: JSON.stringify({
-                    csrf_token: csrfToken,
+                    csrf_token: getCsrfToken(),
                     title: title,
                     description: self.newTodoDescription(),
                     priority: self.newTodoPriority(),
@@ -284,7 +298,7 @@ function TodoViewModel() {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    csrf_token: csrfToken
+                    csrf_token: getCsrfToken()
                 })
             });
 
@@ -363,7 +377,7 @@ function TodoViewModel() {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    csrf_token: csrfToken,
+                    csrf_token: getCsrfToken(),
                     status: newStatus
                 })
             });
@@ -404,7 +418,7 @@ function TodoViewModel() {
 
                     },
                     body: JSON.stringify({
-                        csrf_token: csrfToken,
+                        csrf_token: getCsrfToken(),
                         title: self.editTodoTitle(),
                         description: self.editTodoDescription(),
                         priority: self.editTodoPriority(),
