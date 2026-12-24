@@ -79,6 +79,41 @@ class Controller_Login extends Controller_Base
             return Response::redirect('/login');
         }
 
-        return View::forge('login/index');
+        return View::forge('login/index', [
+            'is_demo' => $this->is_demo_mode(),
+        ]);
+    }
+
+    /**
+     * デモ環境だけで使える「ゲストで試す」。
+     * パスワードを人に渡さずに試してもらうため、
+     * sql/demo_seed.sql で用意した guest ユーザーでログインさせる。
+     */
+    public function post_guest()
+    {
+        if (! $this->is_demo_mode()) {
+            throw new HttpNotFoundException();
+        }
+
+        $this->require_csrf();
+
+        $guest = DB::select('id')
+            ->from('users')
+            ->where('username', '=', 'guest')
+            ->execute()
+            ->current();
+
+        if (! $guest) {
+            Session::set_flash(
+                'error',
+                'ゲスト用のアカウントが見つかりません'
+            );
+
+            return Response::redirect('/login');
+        }
+
+        Session::set('user_id', $guest['id']);
+
+        return Response::redirect('/groups');
     }
 }
