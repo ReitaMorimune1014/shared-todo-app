@@ -1,6 +1,6 @@
 #!/bin/sh
 # デモ用コンテナの起動処理
-# 1. MariaDB を起動し、init.sql でテーブルを作り直す
+# 1. MariaDB を起動し、init.sql でテーブルを作り直す（ゲスト用のサンプルデータも入れる）
 # 2. DB のパスワードを起動のたびにランダムに作る（リポジトリにパスワードを置かないため）
 # 3. Render が指定するポート（PORT）で Apache を起動する
 set -eu
@@ -33,11 +33,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON ${DB_NAME}.* TO '${DB_USER}'@'127.0.0.1'
 FLUSH PRIVILEGES;
 SQL
 mysql -uroot "${DB_NAME}" < "${APP_DIR}/sql/init.sql"
+# ゲスト用のアカウントとサンプルの ToDo（デモ環境だけ）
+mysql -uroot "${DB_NAME}" < "${APP_DIR}/sql/demo_seed.sql"
 
 # --- Apache ---
 # アプリに渡す設定（PHP からは $_SERVER で読む）
 cat > /etc/apache2/conf-enabled/demo-env.conf <<CONF
 SetEnv FUEL_ENV production
+SetEnv DEMO_MODE 1
 SetEnv DB_HOST 127.0.0.1
 SetEnv DB_NAME ${DB_NAME}
 SetEnv DB_USER ${DB_USER}

@@ -69,6 +69,29 @@
 
             </form>
 
+            <?php if (! empty($is_demo)): ?>
+
+                <form
+                    class="login-form"
+                    method="post"
+                    action="/login/guest">
+
+                    <?php echo Form::csrf(); ?>
+
+                    <div class="login-form__actions">
+
+                        <button
+                            class="btn btn--secondary"
+                            type="submit">
+                            ゲストで試す（登録不要）
+                        </button>
+
+                    </div>
+
+                </form>
+
+            <?php endif; ?>
+
         </div>
 
     </div>

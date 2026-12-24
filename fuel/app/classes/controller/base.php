@@ -34,4 +34,16 @@ abstract class Controller_Base extends Controller
             exit;
         }
     }
+
+    /**
+     * デモ環境（Render）かどうか。
+     * docker/render/entrypoint.sh が Apache の SetEnv で DEMO_MODE=1 を渡す。
+     * ローカル開発では設定しないので、ゲストログインは使えない。
+     */
+    protected function is_demo_mode()
+    {
+        $value = $_SERVER['DEMO_MODE'] ?? getenv('DEMO_MODE');
+
+        return $value === '1';
+    }
 }
